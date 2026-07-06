@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniConvert - Unified File Converter</title>
+    <meta name="description" content="A powerful multi-tool file converter. Convert between PDF, Word documents, and image formats directly on your local system with batch processing.">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Navigation Header -->
+        <header class="app-header">
+            <div class="header-logo">
+                <span class="logo-icon">⚡</span>
+                <h1>Omni<span>Convert</span></h1>
+            </div>
+            <div class="header-actions">
+                <button id="theme-toggle-btn" class="icon-btn" aria-label="Toggle dark/light theme">
+                    <svg id="theme-sun-icon" class="theme-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2"></path>
+                        <path d="M12 20v2"></path>
+                        <path d="m4.93 4.93 1.41 1.41"></path>
+                        <path d="m17.66 17.66 1.41 1.41"></path>
+                        <path d="M2 12h2"></path>
+                        <path d="M20 12h2"></path>
+                        <path d="m6.34 17.66-1.41 1.41"></path>
+                        <path d="m19.07 4.93-1.41 1.41"></path>
+                    </svg>
+                    <svg id="theme-moon-icon" class="theme-icon hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Centered Layout Grid -->
+        <main class="app-main-linear">
+            <!-- 1. Top Centered Upload zone -->
+            <section class="top-section">
+                <div id="drop-zone" class="glass-card upload-zone">
+                    <input type="file" id="file-input" multiple class="file-hidden-input">
+                    <div class="upload-content">
+                        <div class="upload-icon-wrapper">
+                            <svg class="upload-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                        </div>
+                        <h3>Upload Files</h3>
+                        <p class="upload-hint">Drag & drop files here or <span>browse files</span></p>
+                        <span class="file-limits">Supports PDF, JPG, PNG, WEBP, Word DOCX</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Mid Section: Conversion Type Buttons (Always visible) -->
+            <section class="mid-section">
+                <div class="glass-card operations-grid-card">
+                    <div class="card-title">
+                        <span class="card-icon">⚙️</span>
+                        <h3>Dedicated Conversion Tools</h3>
+                    </div>
+                    <div id="conversion-buttons-grid" class="conversion-buttons-grid">
+                        <button id="btn-jpg-to-png" class="tool-btn disabled" disabled data-op="jpg_to_png">
+                            <span class="tool-icon">🖼️</span> JPG to PNG
+                        </button>
+                        <button id="btn-png-to-jpg" class="tool-btn disabled" disabled data-op="png_to_jpg">
+                            <span class="tool-icon">🖼️</span> PNG to JPG
+                        </button>
+                        <button id="btn-jpg-to-pdf" class="tool-btn disabled" disabled data-op="jpg_to_pdf">
+                            <span class="tool-icon">📄</span> JPG to PDF
+                        </button>
+                        <button id="btn-pdf-to-jpg" class="tool-btn disabled" disabled data-op="pdf_to_jpg">
+                            <span class="tool-icon">🖼️</span> PDF to JPG
+                        </button>
+                        <button id="btn-merge-pdf" class="tool-btn disabled" disabled data-op="merge_pdf">
+                            <span class="tool-icon">🧩</span> Merge PDF
+                        </button>
+                        <button id="btn-split-pdf" class="tool-btn disabled" disabled data-op="split_pdf">
+                            <span class="tool-icon">✂️</span> Split PDF
+                        </button>
+                        <button id="btn-compress-image" class="tool-btn disabled" disabled data-op="compress_image">
+                            <span class="tool-icon">📦</span> Compress Image
+                        </button>
+                        <button id="btn-word-to-pdf" class="tool-btn disabled" disabled data-op="docx_to_pdf">
+                            <span class="tool-icon">📄</span> Word to PDF
+                        </button>
+                        <button id="btn-pdf-to-word" class="tool-btn disabled" disabled data-op="pdf_to_word">
+                            <span class="tool-icon">📝</span> PDF to Word
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Config, Queue and Action Sections -->
+            <section class="bottom-section-grid">
+                <!-- Left panel of bottom section: Config & Controls -->
+                <div class="bottom-left-panel">
+                    <!-- Session Output Folder Configuration -->
+                    <div class="glass-card folder-card">
+                        <div class="card-title">
+                            <span class="card-icon">📁</span>
+                            <h3>Destination Folder</h3>
+                        </div>
+                        <div class="folder-input-wrapper">
+                            <input type="text" id="output-folder-input" class="range-text-input" placeholder="Default: same folder as server">
+                            <button id="browse-folder-btn" class="icon-btn" title="Choose destination folder">
+                                <span>🔍</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Collapsible Advanced Options -->
+                    <div id="advanced-card" class="glass-card config-card disabled">
+                        <div id="advanced-toggle" class="advanced-toggle">
+                            <div class="card-title" style="margin-bottom:0; border-bottom:0; padding-bottom:0;">
+                                <span class="card-icon">🛠️</span>
+                                <h3>Advanced Options</h3>
+                            </div>
+                            <span id="advanced-chevron" class="chevron">▼</span>
+                        </div>
+
+                        <div id="advanced-body" class="advanced-body hidden">
+                            <!-- Quality Slider (Images) -->
+                            <div id="opt-quality-group" class="config-group" style="margin-top: 15px;">
+                                <div class="config-label-row">
+                                    <label for="quality-slider" class="config-label">Compression Quality</label>
+                                    <span id="quality-value" class="config-badge">90%</span>
+                                </div>
+                                <div class="slider-wrapper">
+                                    <input type="range" id="quality-slider" min="10" max="100" step="5" value="90">
+                                </div>
+                            </div>
+
+                            <!-- Resize Scale (Images) -->
+                            <div id="opt-resize-group" class="config-group">
+                                <div class="config-label-row">
+                                    <label for="resize-slider" class="config-label">Resize Dimensions</label>
+                                    <span id="resize-value" class="config-badge">100% (Original)</span>
+                                </div>
+                                <div class="slider-wrapper">
+                                    <input type="range" id="resize-slider" min="10" max="100" step="5" value="100">
+                                </div>
+                            </div>
+
+                            <!-- DPI Selector (PDF to Images) -->
+                            <div id="opt-dpi-group" class="config-group">
+                                <label for="dpi-select" class="config-label">Rendering DPI</label>
+                                <select id="dpi-select" class="range-text-input">
+                                    <option value="150">150 DPI (Fast)</option>
+                                    <option value="300" selected>300 DPI (Default)</option>
+                                    <option value="600">600 DPI (High Resolution)</option>
+                                </select>
+                            </div>
+
+                            <!-- Page Ranges (PDF Split) -->
+                            <div id="opt-pages-group" class="config-group">
+                                <label for="pages-input" class="config-label">Page Ranges</label>
+                                <input type="text" id="pages-input" class="range-text-input" placeholder="e.g. 1-3, 5 (blank for all)">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Convert Button Card -->
+                    <div id="action-card" class="glass-card action-card disabled">
+                        <button id="convert-btn" class="primary-btn" disabled>
+                            <span class="btn-text">Convert Files</span>
+                            <span class="btn-loader hidden">
+                                <svg class="spinner" viewBox="0 0 50 50">
+                                    <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+                                </svg>
+                            </span>
+                        </button>
+
+                        <!-- Global Progress Indicator -->
+                        <div id="progress-wrapper" class="progress-wrapper hidden">
+                            <div class="progress-info">
+                                <span id="progress-status">Converting batch...</span>
+                                <span id="progress-percentage">0%</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div id="progress-bar-fill" class="progress-bar-fill"></div>
+                            </div>
+                        </div>
+
+                        <!-- Post Conversion Options -->
+                        <div id="post-conversion-card" class="download-actions hidden">
+                            <button id="open-folder-btn" class="success-btn">
+                                <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                                </svg>
+                                Open Output Folder
+                            </button>
+                            <button id="download-zip-btn" class="primary-btn" style="margin-top: 8px; background: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);">
+                                📥 Download all as ZIP
+                            </button>
+                            <p id="conversion-summary-text" class="download-info"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right panel of bottom section: Batch Queue & Results -->
+                <div class="bottom-right-panel">
+                    <!-- Batch Queue List -->
+                    <div id="queue-card" class="glass-card queue-card">
+                        <div class="queue-header">
+                            <div class="queue-title-row">
+                                <span class="card-icon">📋</span>
+                                <h3>Batch Queue <span id="filtered-badge" class="selected-badge hidden">Filtered</span></h3>
+                            </div>
+                            <button id="clear-queue-btn" class="text-btn">Clear All</button>
+                        </div>
+                        <div id="queue-list" class="queue-list-container">
+                            <!-- Queue items injected here dynamically -->
+                            <div id="queue-empty-prompt" class="queue-empty-prompt">
+                                <p>Queue is empty. Drop files above to start.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard / Activity Log -->
+                    <div id="log-container" class="glass-card viewport-log-card hidden">
+                        <div class="viewport-header">
+                            <h2>Activity Log / Results</h2>
+                            <span id="batch-stats-badge" class="selected-badge hidden">0 completed</span>
+                        </div>
+                        <div class="log-container-inner">
+                            <div class="log-header-row">
+                                <span class="log-hdr-file">File Name</span>
+                                <span class="log-hdr-op">Operation</span>
+                                <span class="log-hdr-status">Status</span>
+                                <span class="log-hdr-action">Action</span>
+                            </div>
+                            <div id="log-list" class="log-list-wrapper">
+                                <!-- Dynamic conversion items will go here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="app-footer">
+            <p>&copy; 2026 OmniConvert. Running locally on host server. Direct disk storage enabled.</p>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
